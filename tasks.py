@@ -9,7 +9,7 @@ def list_tasks(tasks):
     # print all tasks
     for task in tasks:
         print(f"{task['id']}, {task['title']}, {task['done']}")
-    pass
+    
 def mark_done(tasks, id):
     # mark a task as done
     found = False
@@ -23,3 +23,12 @@ def mark_done(tasks, id):
         return
     save(tasks)
     print(f"Task with id {id} marked as done")
+
+# add function to only return pending tasks
+def get_pending_tasks(tasks):
+    pending = [task for task in tasks if not task['done']]
+    list_tasks(pending)
+# add function to only return completed tasks
+def get_completed_tasks(tasks):
+    completed = [task for task in tasks if task['done']]
+    list_tasks(completed)
