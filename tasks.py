@@ -32,3 +32,12 @@ def get_pending_tasks(tasks):
 def get_completed_tasks(tasks):
     completed = [task for task in tasks if task['done']]
     list_tasks(completed)
+# deletes a task by id and saves the list
+def delete_task(tasks, id):
+    for task in tasks:
+        if task['id'] == id:            # found = True
+            tasks.remove(task)
+            save(tasks)
+            print(f"Task with id {id} deleted")
+            return
+    print(f"Task with id {id} not found")
