@@ -9,13 +9,13 @@ def main():
         print("Press 2 to list all tasks")
         print("Press 3 to mark a task as done")
         print("Press 4 to exit")
-        choice = input("Enter your choice: ")
+        choice = int(input("Enter your choice: "))
         if choice == 1:
-            add_task(tasks, input("Enter the task title: "))
-        elif choice == 2:
+            add_task(tasks, input("Enter the task title: ")) # 2nd para is
+        elif choice == 2: # no input needed
             list_tasks(tasks)
-        elif choice == 3:
-            mark_done(tasks, input("Enter the task id: "))
+        elif choice == 3: # 2nd para is int
+            mark_done(tasks, int(input("Enter the task id: ")))
         elif choice == 4:
             break
         else:
