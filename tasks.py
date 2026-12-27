@@ -1,4 +1,5 @@
 #add_task(tasks, title), list_tasks(tasks), mark_done(tasks, id)
+from storage import save
 def add_task(tasks, title):
     # create task and put into tasks list
     task = {'id': len(tasks)+1, 'title':title, 'done':False}
